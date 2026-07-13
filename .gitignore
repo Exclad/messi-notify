@@ -1,0 +1,48 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.env.local
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+secrets/
+credentials/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+*.egg-info/
+
+# Runtime data
+data/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+exports/
+nas/history.csv
+*.log
+*.tmp
+.coverage
+coverage/
+htmlcov/
+dist/
+build/
+
+# JavaScript / editor / OS
+node_modules/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.agents/
+.codex/
+.playwright-cli/

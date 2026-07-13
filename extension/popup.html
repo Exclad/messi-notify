@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Messi Shirt Vault</title>
+    <link rel="stylesheet" href="styles/base.css" />
+    <link rel="stylesheet" href="styles/popup.css" />
+  </head>
+  <body>
+    <div class="career-rail" aria-hidden="true"></div>
+    <main class="popup-shell">
+      <header class="popup-header">
+        <div>
+          <p class="eyebrow">Private collection ledger</p>
+          <h1>Messi Shirt Vault</h1>
+        </div>
+        <span class="monogram" aria-hidden="true">10</span>
+      </header>
+
+      <section class="budget-readout empty-number" aria-labelledby="budget-title">
+        <p id="budget-title" class="eyebrow">Available within budget</p>
+        <p class="budget-line">
+          <strong id="availableCount">—</strong>
+          <span>signed shirts at or below <b id="thresholdValue">£2,000</b></span>
+        </p>
+      </section>
+
+      <div class="scan-line utility" aria-live="polite">
+        <span id="statusDot" class="status-dot"></span>
+        <span id="scanStatus">Loading the ledger…</span>
+      </div>
+
+      <section class="recent-section" aria-labelledby="recent-title">
+        <div class="section-heading">
+          <h2 id="recent-title">Recent movement</h2>
+          <span id="trackedCount" class="utility">— tracked</span>
+        </div>
+        <div id="recentEvents" class="recent-events"></div>
+      </section>
+
+      <footer class="popup-actions">
+        <button id="scanNow" class="button" type="button">Scan now</button>
+        <button id="openDashboard" class="button primary" type="button">Open vault</button>
+      </footer>
+    </main>
+    <script src="lib/core.js"></script>
+    <script src="lib/ui.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

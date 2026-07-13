@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Messi Shirt Vault — Ledger</title>
+    <link rel="stylesheet" href="styles/base.css" />
+    <link rel="stylesheet" href="styles/dashboard.css" />
+  </head>
+  <body>
+    <div class="career-rail" aria-hidden="true"></div>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Messi Shirt Vault home">
+        <span class="brand-ten" aria-hidden="true">10</span>
+        <span>
+          <b>Messi Shirt Vault</b>
+          <small>Private price ledger</small>
+        </span>
+      </a>
+      <div class="header-actions">
+        <span id="headerStatus" class="header-status utility"><i class="status-dot"></i> Loading</span>
+        <button id="scanNow" class="button primary" type="button">Scan catalogue</button>
+      </div>
+    </header>
+
+    <main id="top" class="page-shell">
+      <section class="vault-intro empty-number" aria-labelledby="page-title">
+        <div class="intro-copy">
+          <p class="eyebrow">Icons.com · Official signed shirts</p>
+          <h1 id="page-title">The Messi shirt ledger.</h1>
+          <p id="summarySentence" class="intro-deck">Preparing your private market record…</p>
+        </div>
+        <dl class="ledger-index">
+          <div>
+            <dt>Last read</dt>
+            <dd id="lastRead">—</dd>
+          </div>
+          <div>
+            <dt>Scan rhythm</dt>
+            <dd id="scanRhythm">—</dd>
+          </div>
+          <div>
+            <dt>Record began</dt>
+            <dd id="recordBegan">—</dd>
+          </div>
+        </dl>
+      </section>
+
+      <div id="errorBanner" class="error-banner" role="status" hidden></div>
+
+      <div class="ledger-layout">
+        <section class="inventory" aria-labelledby="inventory-title">
+          <div class="section-title-row">
+            <div>
+              <p class="eyebrow">Current catalogue</p>
+              <h2 id="inventory-title">Signed shirt inventory</h2>
+            </div>
+            <span id="resultCount" class="result-count utility">—</span>
+          </div>
+
+          <div class="inventory-tools">
+            <label class="search-field">
+              <span class="sr-only">Search inventory</span>
+              <input id="searchInput" type="search" placeholder="Search club, year or edition" />
+            </label>
+            <div class="filter-tabs" role="group" aria-label="Inventory filter">
+              <button class="filter-tab active" type="button" data-filter="budget">Within budget</button>
+              <button class="filter-tab" type="button" data-filter="all">All tracked</button>
+              <button class="filter-tab" type="button" data-filter="unavailable">Unavailable</button>
+            </div>
+            <label class="sort-field">
+              <span class="sr-only">Sort inventory</span>
+              <select id="sortSelect">
+                <option value="price-asc">Lowest price</option>
+                <option value="price-desc">Highest price</option>
+                <option value="recent">Recently changed</option>
+              </select>
+            </label>
+          </div>
+
+          <div id="inventoryList" class="inventory-list" aria-live="polite"></div>
+        </section>
+
+        <aside id="recordPanel" class="record-panel" aria-labelledby="record-title">
+          <div id="recordContent" class="record-content empty-number">
+            <p class="eyebrow">Selected record</p>
+            <h2 id="record-title">Choose a shirt</h2>
+            <p class="record-empty">Select an item from the ledger to inspect its price and availability history.</p>
+          </div>
+        </aside>
+      </div>
+
+      <section class="movement" aria-labelledby="movement-title">
+        <div class="section-title-row movement-heading">
+          <div>
+            <p class="eyebrow">Change-only archive</p>
+            <h2 id="movement-title">Market movement</h2>
+          </div>
+          <p>Current stock became the baseline on the first scan. Only later changes appear here.</p>
+        </div>
+        <div id="movementList" class="movement-list"></div>
+      </section>
+
+      <details class="settings-vault">
+        <summary>
+          <span>
+            <span class="eyebrow">Preferences & portability</span>
+            <strong>Vault settings</strong>
+          </span>
+          <span class="summary-cue utility">Open controls</span>
+        </summary>
+        <div class="settings-body">
+          <form id="settingsForm" class="settings-form">
+            <label>
+              <span>Budget ceiling</span>
+              <span class="input-affix"><b>£</b><input id="thresholdInput" type="number" min="1" max="100000" step="1" required /></span>
+            </label>
+            <label>
+              <span>Scan while Chrome is open</span>
+              <select id="intervalInput">
+                <option value="1">Every minute</option>
+                <option value="5">Every 5 minutes</option>
+                <option value="15">Every 15 minutes</option>
+                <option value="30">Every 30 minutes</option>
+                <option value="60">Every hour</option>
+              </select>
+            </label>
+            <label class="catalog-field">
+              <span>Icons.com catalogue URL</span>
+              <input id="catalogInput" type="url" required />
+              <small>Advanced: keep the price ascending and signed-shirt filters in this URL.</small>
+            </label>
+            <button class="button primary" type="submit">Save settings</button>
+          </form>
+          <div class="portable-tools">
+            <div>
+              <h3>Take the ledger with you</h3>
+              <p>JSON preserves the full record for restore. CSV opens the price history in a spreadsheet.</p>
+            </div>
+            <div class="portable-actions">
+              <button id="exportJson" class="button" type="button">Export JSON</button>
+              <button id="exportCsv" class="button" type="button">Export CSV</button>
+              <button id="importJson" class="button" type="button">Import JSON</button>
+              <input id="importFile" type="file" accept="application/json,.json" hidden />
+            </div>
+          </div>
+        </div>
+      </details>
+    </main>
+
+    <div id="toast" class="toast utility" role="status" aria-live="polite"></div>
+
+    <script src="lib/core.js"></script>
+    <script src="lib/ui.js"></script>
+    <script src="dashboard.js"></script>
+  </body>
+</html>

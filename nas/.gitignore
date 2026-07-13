@@ -1,0 +1,15 @@
+.env
+.venv/
+.test-deps/
+data/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.sqlite-shm
+*.sqlite-wal
+history.csv
+*.log
+__pycache__/
+*.py[cod]

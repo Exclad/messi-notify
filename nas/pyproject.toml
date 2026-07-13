@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "messi-notify"
+version = "0.1.0"
+description = "Low-frequency Icons.com Messi signed-shirt price monitor with Telegram alerts"
+requires-python = ">=3.12"
+dependencies = [
+  "beautifulsoup4>=4.12,<5",
+  "requests>=2.32,<3",
+]
+
+[project.scripts]
+messi-notify = "messi_notify.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

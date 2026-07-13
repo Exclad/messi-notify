@@ -1,0 +1,214 @@
+:root {
+  color-scheme: dark;
+  --obsidian: #07101f;
+  --navy: #0b1728;
+  --navy-raised: #101e31;
+  --navy-soft: #16263b;
+  --sky: #78bde8;
+  --sky-soft: #b9ddf3;
+  --garnet: #8d2341;
+  --garnet-bright: #c34b6d;
+  --silver: #b9c2ce;
+  --paper: #edf1f5;
+  --muted: #8694a7;
+  --line: rgba(185, 194, 206, 0.18);
+  --line-strong: rgba(185, 194, 206, 0.32);
+  --display: "Bodoni 72", Didot, "Bodoni MT", Georgia, serif;
+  --body: Aptos, "Segoe UI", Arial, sans-serif;
+  --utility: Bahnschrift, "Arial Narrow", "Segoe UI", sans-serif;
+  --radius: 6px;
+  --shadow: 0 24px 70px rgba(0, 0, 0, 0.32);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--obsidian);
+}
+
+body {
+  margin: 0;
+  color: var(--paper);
+  background:
+    radial-gradient(circle at 78% -20%, rgba(120, 189, 232, 0.09), transparent 38%),
+    var(--obsidian);
+  font: 15px/1.5 var(--body);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button,
+a,
+input,
+select,
+summary {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  color: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--sky);
+  outline-offset: 3px;
+}
+
+.career-rail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  height: 3px;
+}
+
+.career-rail::before,
+.career-rail::after {
+  content: "";
+}
+
+.career-rail::before {
+  background: var(--sky);
+}
+
+.career-rail::after {
+  background: var(--garnet);
+}
+
+.eyebrow {
+  color: var(--sky-soft);
+  font: 600 11px/1.2 var(--utility);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.utility {
+  font-family: var(--utility);
+  font-variant-numeric: tabular-nums;
+}
+
+.button {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  padding: 8px 13px;
+  color: var(--paper);
+  background: transparent;
+  font: 600 12px/1 var(--utility);
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
+}
+
+.button:hover {
+  border-color: rgba(120, 189, 232, 0.66);
+  background: rgba(120, 189, 232, 0.08);
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.button.primary {
+  border-color: var(--sky);
+  color: var(--obsidian);
+  background: var(--sky);
+}
+
+.button.primary:hover {
+  background: var(--sky-soft);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--muted);
+  box-shadow: 0 0 0 4px rgba(134, 148, 167, 0.1);
+}
+
+.status-dot.live {
+  background: var(--sky);
+  box-shadow: 0 0 0 4px rgba(120, 189, 232, 0.12);
+}
+
+.status-dot.error {
+  background: var(--garnet-bright);
+  box-shadow: 0 0 0 4px rgba(195, 75, 109, 0.12);
+}
+
+.pill {
+  display: inline-flex;
+  min-height: 22px;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px 8px;
+  color: var(--silver);
+  font: 600 10px/1 var(--utility);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.pill.sky {
+  border-color: rgba(120, 189, 232, 0.38);
+  color: var(--sky-soft);
+  background: rgba(120, 189, 232, 0.08);
+}
+
+.pill.garnet {
+  border-color: rgba(195, 75, 109, 0.45);
+  color: #f2a2b9;
+  background: rgba(141, 35, 65, 0.15);
+}
+
+.pill.muted {
+  color: var(--muted);
+}
+
+.empty-number {
+  position: relative;
+  overflow: hidden;
+}
+
+.empty-number::after {
+  content: "10";
+  position: absolute;
+  z-index: 0;
+  right: -0.04em;
+  bottom: -0.3em;
+  color: transparent;
+  font: italic 400 180px/1 var(--display);
+  -webkit-text-stroke: 1px rgba(185, 194, 206, 0.08);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

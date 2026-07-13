@@ -1,0 +1,16 @@
+services:
+  messi-notify:
+    build: .
+    container_name: messi-notify
+    restart: unless-stopped
+    init: true
+    env_file:
+      - .env
+    volumes:
+      - messi-notify-data:/data
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  messi-notify-data:
